@@ -19,7 +19,9 @@ interface Props {
 
 const { title, description = site.description } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name}: ${site.tagline}`;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+// Vercel serves pages without a trailing slash, so the canonical URL matches that.
+const cleanPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const canonical = new URL(cleanPath, site.url).href;
 ---
 
 <!doctype html>
