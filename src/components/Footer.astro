@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+import { counts } from '../data/projects';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__row">
+    <p class="mono">{site.name} · {counts.total} entries, {counts.live} live · {year}</p>
+    <p class="mono">No cookies. No trackers. <a href="/about">About this site</a></p>
+  </div>
+</footer>

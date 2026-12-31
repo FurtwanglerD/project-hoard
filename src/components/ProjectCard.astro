@@ -1,0 +1,59 @@
+---
+import type { Project } from '../data/projects';
+import { catalogNumber, host, updatedLabel } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project: p } = Astro.props;
+const live = p.status === 'live' && Boolean(p.url);
+const searchText = [p.title, p.description, p.category, p.note ?? '', live ? 'live' : 'coming soon']
+  .join(' ')
+  .toLowerCase();
+---
+
+<article class="card" data-status={live ? 'live' : 'soon'}>
+  <div class="card__top">
+    <span class="mono">No. {catalogNumber(p.no)} · {p.category}</span>
+    {live ? <span class="stamp stamp--live">Live</span> : <span class="stamp stamp--soon">Coming soon</span>}
+  </div>
+
+  <div class="card__head">
+    <span class="tile" aria-hidden="true">{p.mark}</span>
+    <h2>
+      {live ? <a href={p.url} rel="noopener">{p.title}</a> : p.title}
+    </h2>
+  </div>
+
+  <p class="card__desc">{p.description}</p>
+  {p.note && <p class="card__note">{p.note}</p>}
+
+  <div class="card__foot">
+    {
+      live ? (
+        <>
+          <span class="mono">{host(p.url!)}</span>
+          <span class="card__open" aria-hidden="true">
+            Open <span>↗</span>
+          </span>
+        </>
+      ) : (
+        <span class="mono">In the workshop</span>
+      )
+    }
+    {
+      p.access === 'account' && (
+        <span class="card__access">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="9" rx="2" />
+            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+          </svg>
+          {live ? 'Free account needed' : 'Will need a free account'}
+        </span>
+      )
+    }
+    {live && p.updated && <span class="visually-hidden">Updated {updatedLabel(p.updated)}</span>}
+  </div>
+  <span hidden data-search-text={searchText}></span>
+</article>

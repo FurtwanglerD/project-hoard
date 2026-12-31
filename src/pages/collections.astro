@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { collections, sortedProjects, catalogNumber } from '../data/projects';
+
+const groups = collections.map((c) => ({
+  ...c,
+  items: sortedProjects.filter((p) => p.collection === c.id),
+}));
+---
+
+<Base title="Collections" description="Project Hoard grouped by what the projects are for: games, everyday life, the classroom and the workshop.">
+  <section class="intro">
+    <div class="wrap">
+      <p class="mono intro__eyebrow">Collections · {collections.length} shelves</p>
+      <h1 class="page-title">The same catalog, sorted by shelf.</h1>
+    </div>
+  </section>
+
+  <div class="wrap">
+    {
+      groups.map((group) => (
+        <section class="collection" id={group.id} aria-labelledby={`${group.id}-title`}>
+          <div>
+            <h2 id={`${group.id}-title`}>{group.title}</h2>
+            <p class="collection__blurb">{group.blurb}</p>
+            <p class="mono collection__count">
+              {group.items.length === 0
+                ? 'Nothing filed yet'
+                : `${group.items.length} ${group.items.length === 1 ? 'entry' : 'entries'}`}
+            </p>
+          </div>
+          {group.items.length === 0 ? (
+            <p class="rows rows--empty">{group.empty ?? 'Nothing here yet.'}</p>
+          ) : (
+            <ul class="rows">
+              {group.items.map((p) => (
+                <li>
+                  <span class="mono">{catalogNumber(p.no)}</span>
+                  {p.status === 'live' && p.url ? (
+                    <a href={p.url} rel="noopener">
+                      {p.title}
+                    </a>
+                  ) : (
+                    <span class="row__title">{p.title}</span>
+                  )}
+                  {p.status === 'live' ? (
+                    <span class="stamp stamp--live">Live</span>
+                  ) : (
+                    <span class="stamp stamp--soon">Coming soon</span>
+                  )}
+                  <span class="row__desc">{p.description}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+  </div>
+  <div class="wrap prose"></div>
+</Base>

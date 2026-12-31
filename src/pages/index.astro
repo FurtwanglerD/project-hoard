@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { sortedProjects, categories, counts } from '../data/projects';
+---
+
+<Base>
+  <section class="intro">
+    <div class="wrap">
+      <p class="mono intro__eyebrow">
+        Catalog · {counts.total} entries · <b>{counts.live} live</b>
+      </p>
+      <h1><span class="nb">Useful tools.</span> <span class="nb">Curious projects.</span> <em class="nb">One place.</em></h1>
+      <p class="intro__lede">
+        Small web apps, game tools and experiments. Each one runs on its own; this is the index.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="finder">
+      <label class="search">
+        <span class="visually-hidden">Search the catalog</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input type="search" placeholder="Search the catalog" autocomplete="off" spellcheck="false" data-search />
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+
+      <ul class="chips" aria-label="Filter by category">
+        <li><button class="chip" type="button" data-chip="all" aria-pressed="true">All</button></li>
+        {
+          categories.map((c) => (
+            <li>
+              <button class="chip" type="button" data-chip={c} aria-pressed="false">
+                {c}
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mono finder__count" role="status" data-count>{counts.total} entries</p>
+    </div>
+  </div>
+
+  <section class="catalog" aria-label="Catalog">
+    <div class="wrap">
+      <ul class="grid">
+        {
+          sortedProjects.map((project) => (
+            <li data-card data-category={project.category}>
+              <ProjectCard project={project} />
+            </li>
+          ))
+        }
+      </ul>
+      <div class="empty" data-empty hidden>
+        <p>Nothing in the catalog matches that.</p>
+        <button type="button" data-reset>Clear the search</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/catalog';
+  </script>
+</Base>

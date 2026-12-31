@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="About" description="What Project Hoard is, how the catalog is labeled, and what this site does and does not collect.">
+  <section class="intro">
+    <div class="wrap">
+      <p class="mono intro__eyebrow">About</p>
+      <h1 class="page-title">One person's pile of useful things, kept in order.</h1>
+    </div>
+  </section>
+
+  <div class="wrap prose">
+    <p>
+      Project Hoard is a catalog. It lists small web apps, game tools and experiments that were built one at a
+      time, mostly to solve a problem at home, at the game table or in a classroom, and then turned out to be
+      worth sharing.
+    </p>
+    <p>
+      Nothing runs on this site itself. Every entry links out to a project that lives at its own address, with
+      its own data and, where it needs one, its own sign-in.
+    </p>
+
+    <h2>How to read a card</h2>
+    <ul class="key">
+      <li>
+        <span class="stamp stamp--live">Live</span>
+        <span>Open to use today. The card is a link.</span>
+      </li>
+      <li>
+        <span class="stamp stamp--soon">Coming soon</span>
+        <span>Being built or tidied up. It will become a link when it is ready for strangers.</span>
+      </li>
+    </ul>
+    <p>
+      A lock on a card means the project asks you to create a free account there. Each catalog number stays with
+      its project for good, so entry 003 always means the same project.
+    </p>
+
+    <h2>Privacy</h2>
+    <ul>
+      <li>This site sets no cookies and runs no analytics or advertising trackers.</li>
+      <li>If you switch between light and dark, that choice is saved in your own browser and nowhere else.</li>
+      <li>The projects it links to are separate sites. Anything you enter there stays with that project.</li>
+    </ul>
+
+    <h2>Games</h2>
+    <p>
+      The tabletop material has its own home at <a href="https://www.thegmvault.com" rel="noopener">The GM Vault</a>.
+      It appears here as the Games collection.
+    </p>
+  </div>
+</Base>
