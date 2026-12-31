@@ -44,27 +44,8 @@
   color-scheme: light;
 }
 
-/* Dark theme: a draft from the same hues. Not approved for production yet. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --page: #161b22;
-    --card: #1e252e;
-    --ink: #f1ece3;
-    --muted: #b5bcc5;
-    --rule: #343e4a;
-    --ledge: #8a6244;
-    --top: #0e1217;
-    --line: #6a7889;
-    --btn: #f3efe8;
-    --on-btn: #1b1d21;
-    --link: #e9a070;
-    --link-hover: #f3c29d;
-    --row-hover: #27303b;
-    --focus: #d9a05b;
-    color-scheme: dark;
-  }
-}
-
+/* Dark theme: a draft from the same hues, not approved yet. Nothing sets data-theme today:
+   there is no toggle and the system setting is ignored until the owner approves a preview. */
 :root[data-theme='dark'] {
   --page: #161b22;
   --card: #1e252e;
@@ -365,51 +346,6 @@ button.site-nav__link {
   border-width: 0 0 2px;
   font: inherit;
   cursor: pointer;
-}
-
-.theme-toggle {
-  appearance: none;
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--paper);
-  box-shadow: inset 0 0 0 2px var(--on-slate-muted);
-  cursor: pointer;
-}
-
-.theme-toggle:hover {
-  box-shadow: inset 0 0 0 2px var(--sand);
-}
-
-.theme-toggle svg {
-  width: 20px;
-  height: 20px;
-}
-
-.theme-toggle .icon-sun {
-  display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .theme-toggle .icon-sun {
-    display: block;
-  }
-  :root:not([data-theme='light']) .theme-toggle .icon-moon {
-    display: none;
-  }
-}
-
-:root[data-theme='dark'] .theme-toggle .icon-sun {
-  display: block;
-}
-
-:root[data-theme='dark'] .theme-toggle .icon-moon {
-  display: none;
 }
 
 /* The home page headline: centred, with the search field under it. */

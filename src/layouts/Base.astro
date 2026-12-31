@@ -32,14 +32,12 @@ const canonical = new URL(cleanPath, site.url).href;
     {!site.launched && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#27313d" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e1217" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#27313d" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <script is:inline src="/theme.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -48,8 +46,5 @@ const canonical = new URL(cleanPath, site.url).href;
       <slot />
     </main>
     <Footer />
-    <script>
-      import '../scripts/theme-toggle';
-    </script>
   </body>
 </html>

@@ -26,8 +26,9 @@ on a ledge that overlaps it, cards with a 2px slate border, one copper accent, s
 sign-in button.
 
 - Tokens live at the top of `src/styles/global.css`: a fixed palette, then role tokens that
-  change with the theme. The light theme is the approved one. The dark values are a draft;
-  show the owner a preview before dark goes to production.
+  change with the theme. The light theme is the approved one. The dark values are a draft
+  that nothing switches on (no toggle, system setting ignored); show the owner a preview
+  before dark goes to production.
 - Young Serif (400) for headings, Karla (400, 500, 700) for body, self-hosted through
   `@fontsource`. No monospace. Nothing smaller than 14px.
 - Icons are drawn SVG paths with one stroke style, kept in `src/data/icons.ts`. No emoji or
