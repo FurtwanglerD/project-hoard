@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import type { Project } from '../data/projects';
+import { searchText } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project: p } = Astro.props;
+---
+
+<div class={`pill tile--${p.tile}`}>
+  <Icon name={p.icon} />
+  <div class="pill__text">
+    <h3>{p.title}</h3>
+    <p>{p.short ?? p.description}</p>
+  </div>
+  <span hidden data-search-text={searchText(p)}></span>
+</div>

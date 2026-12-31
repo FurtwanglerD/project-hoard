@@ -1,0 +1,23 @@
+---
+import { icons, type IconDef, type IconKey } from '../data/icons';
+
+interface Props {
+  name: IconKey;
+  /** Give the picture its spoken label. Leave off when text beside it says the same thing. */
+  labelled?: boolean;
+}
+
+const { name, labelled = false } = Astro.props;
+const icon: IconDef = icons[name];
+---
+
+<svg
+  class="icon"
+  viewBox="0 0 120 80"
+  role={labelled ? 'img' : undefined}
+  aria-label={labelled ? icon.label : undefined}
+  aria-hidden={labelled ? undefined : 'true'}
+>
+  {icon.accent && <path class="icon__accent" d={icon.accent} />}
+  <path d={icon.d}></path>
+</svg>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { collections, sortedProjects, catalogNumber } from '../data/projects';
+import Icon from '../components/Icon.astro';
+import { collections, sortedProjects, metaLine } from '../data/projects';
 
 const groups = collections.map((c) => ({
   ...c,
@@ -9,10 +10,10 @@ const groups = collections.map((c) => ({
 ---
 
 <Base title="Collections" description="Project Hoard grouped by what the projects are for: games, everyday life, the classroom and the workshop.">
-  <section class="intro">
-    <div class="wrap">
-      <p class="mono intro__eyebrow">Collections · {collections.length} shelves</p>
-      <h1 class="page-title">The same catalog, sorted by shelf.</h1>
+  <section class="top">
+    <div class="wrap page-head">
+      <h1>The same catalog, sorted by shelf.</h1>
+      <p class="page-head__lede">Every entry sits in one collection. Open ones are links; the rest are still on the workbench.</p>
     </div>
   </section>
 
@@ -23,39 +24,47 @@ const groups = collections.map((c) => ({
           <div>
             <h2 id={`${group.id}-title`}>{group.title}</h2>
             <p class="collection__blurb">{group.blurb}</p>
-            <p class="mono collection__count">
+            <p class="meta collection__count">
               {group.items.length === 0
-                ? 'Nothing filed yet'
+                ? 'Nothing here yet'
                 : `${group.items.length} ${group.items.length === 1 ? 'entry' : 'entries'}`}
             </p>
           </div>
           {group.items.length === 0 ? (
-            <p class="rows rows--empty">{group.empty ?? 'Nothing here yet.'}</p>
+            <p class="empty">{group.empty ?? 'Nothing here yet.'}</p>
           ) : (
             <ul class="rows">
-              {group.items.map((p) => (
-                <li>
-                  <span class="mono">{catalogNumber(p.no)}</span>
-                  {p.status === 'live' && p.url ? (
-                    <a href={p.url} rel="noopener">
-                      {p.title}
-                    </a>
-                  ) : (
-                    <span class="row__title">{p.title}</span>
-                  )}
-                  {p.status === 'live' ? (
-                    <span class="stamp stamp--live">Live</span>
-                  ) : (
-                    <span class="stamp stamp--soon">Coming soon</span>
-                  )}
-                  <span class="row__desc">{p.description}</span>
-                </li>
-              ))}
+              {group.items.map((p) => {
+                const live = p.status === 'live' && p.url;
+                const inner = (
+                  <>
+                    <span class={`tile tile--small tile--${p.tile}`}>
+                      <Icon name={p.icon} />
+                    </span>
+                    <span class="row__text">
+                      <span class="row__title">{p.title}</span>
+                      <span class="row__sub">{p.description}</span>
+                      <span class="row__sub">{metaLine(p)}</span>
+                    </span>
+                    <span class="row__tag">{live ? 'Open' : 'On the workbench'}</span>
+                  </>
+                );
+                return (
+                  <li>
+                    {live ? (
+                      <a class="row row--tall" href={p.url} rel="noopener" aria-label={`Open ${p.title}`}>
+                        {inner}
+                      </a>
+                    ) : (
+                      <div class="row row--tall">{inner}</div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </section>
       ))
     }
   </div>
-  <div class="wrap prose"></div>
 </Base>

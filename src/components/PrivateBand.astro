@@ -1,0 +1,17 @@
+---
+// Points at the private side. Names no private app, on purpose.
+import { site } from '../data/site';
+---
+
+<section class="band" aria-labelledby="band-title">
+  <div class="band__main">
+    <h2 id="band-title">The good stuff is kept in the back.</h2>
+    <p>The private side: the owner's own apps, a gaming shelf and a classroom shelf, behind one sign-in.</p>
+    <a class="btn btn--sand" href={site.signIn}>Sign in</a>
+  </div>
+  <ul class="band__cols">
+    <li><strong>Apps</strong><span>One tap away</span></li>
+    <li><strong>Game shelf</strong><span>Maps and sheets</span></li>
+    <li><strong>Classroom</strong><span>Games and handouts</span></li>
+  </ul>
+</section>

@@ -1,0 +1,32 @@
+---
+// Six framed tiles standing on the ledge. Decoration only on the catalog:
+// the frames are not links and are hidden from screen readers.
+import Icon from './Icon.astro';
+import type { IconKey, Tile } from '../data/icons';
+
+interface Props {
+  /** Up to six icons, left to right. */
+  icons: IconKey[];
+}
+
+// The frame colours are fixed by position, so the ledge always reads the same.
+const colours: Tile[] = ['copper', 'teal', 'sand', 'mist', 'blush', 'slate'];
+const frames = Astro.props.icons.slice(0, 6).map((icon, i) => ({ icon, tile: colours[i], n: i + 1 }));
+const rows = [frames.slice(0, 3), frames.slice(3)].filter((row) => row.length > 0);
+---
+
+<div class="ledge" aria-hidden="true">
+  {
+    rows.map((row) => (
+      <div class="ledge__row">
+        <div class="ledge__frames">
+          {row.map((f) => (
+            <div class={`frame frame--${f.n} tile--${f.tile}`}>
+              <Icon name={f.icon} />
+            </div>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>

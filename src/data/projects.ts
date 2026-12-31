@@ -10,7 +10,10 @@
 //      launchpad, which is a separate deployment.
 //   2. `no` is the catalog number printed on the card. Never reuse or renumber
 //      one, so a card keeps its number for life. New entries take the next number.
-//   3. `status: 'soon'` cards are not links. Leave `url` off until it is live.
+//   3. `status: 'soon'` entries are not links. Leave `url` off until it is live.
+//   4. `icon` is a key into src/data/icons.ts; `tile` is the colour its tile uses.
+
+import type { IconKey, Tile } from './icons';
 
 export type Category = 'Games' | 'Home & Life' | 'Classroom' | 'Utilities';
 
@@ -20,9 +23,13 @@ export interface Project {
   no: number;
   slug: string;
   title: string;
-  /** Two letters shown in the card's tile. */
-  mark: string;
+  /** The drawn icon in its tile: a key into src/data/icons.ts. */
+  icon: IconKey;
+  /** Which colour token the tile uses. */
+  tile: Tile;
   description: string;
+  /** One short line for the workbench pill. Falls back to the description. */
+  short?: string;
   category: Category;
   collection: CollectionId;
   status: 'live' | 'soon';
@@ -41,7 +48,8 @@ export const projects: Project[] = [
     no: 1,
     slug: 'the-gm-vault',
     title: 'The GM Vault',
-    mark: 'GM',
+    icon: 'd20',
+    tile: 'copper',
     description:
       'Guides, resources and tools for tabletop game masters, with GM University growing alongside.',
     category: 'Games',
@@ -55,7 +63,8 @@ export const projects: Project[] = [
     no: 2,
     slug: 'mercs-character-creator',
     title: 'MERCS Character Creator',
-    mark: 'Mc',
+    icon: 'reticle',
+    tile: 'teal',
     description:
       'Build a MERCS character in eight steps: roll stats, pick a background and role, spend skills and perks, and kit out.',
     category: 'Games',
@@ -69,7 +78,8 @@ export const projects: Project[] = [
     no: 3,
     slug: 'huhothub',
     title: 'HuHotHub',
-    mark: 'Hu',
+    icon: 'bowl',
+    tile: 'sand',
     description:
       'Save the sauce combinations you build at the Mongolian grill, rate them, and find the good ones again next visit.',
     category: 'Home & Life',
@@ -84,9 +94,11 @@ export const projects: Project[] = [
     no: 4,
     slug: 'shelfmates',
     title: 'Shelfmates',
-    mark: 'Sm',
+    icon: 'books',
+    tile: 'mist',
     description:
       'Keep track of what you read and own, get recommendations that explain themselves, and buy from local shops.',
+    short: 'Track your books and buy local.',
     category: 'Home & Life',
     collection: 'everyday',
     status: 'soon',
@@ -96,9 +108,11 @@ export const projects: Project[] = [
     no: 5,
     slug: 'redline',
     title: 'Redline',
-    mark: 'Rl',
+    icon: 'pulse',
+    tile: 'blush',
     description:
       'A workout planner with a body map that lights up to show what each session works hard, lightly or not at all.',
+    short: 'Workouts with a body map.',
     category: 'Home & Life',
     collection: 'everyday',
     status: 'soon',
@@ -108,8 +122,10 @@ export const projects: Project[] = [
     no: 6,
     slug: 'plotfinder',
     title: 'Plotfinder',
-    mark: 'Pf',
+    icon: 'plots',
+    tile: 'wheat',
     description: 'A search tool for finding and comparing plots of land.',
+    short: 'Find and compare plots of land.',
     category: 'Utilities',
     collection: 'workshop',
     status: 'soon',
@@ -166,8 +182,33 @@ export const counts = {
   live: projects.filter((p) => p.status === 'live').length,
 };
 
+export const liveProjects = sortedProjects.filter((p) => p.status === 'live' && p.url);
+export const soonProjects = sortedProjects.filter((p) => !(p.status === 'live' && p.url));
+
+/** "No. 1". The number is permanent, so it is never padded or re-sorted. */
 export function catalogNumber(no: number): string {
-  return String(no).padStart(3, '0');
+  return `No. ${no}`;
+}
+
+/** The line under a description: "Games · No. 1 · Free account". */
+export function metaLine(p: Project): string {
+  const parts = [p.category, catalogNumber(p.no)];
+  if (p.access === 'account') parts.push(p.status === 'live' ? 'Free account' : 'Will need a free account');
+  return parts.join(' · ');
+}
+
+/** Everything the search box looks through for one entry. */
+export function searchText(p: Project): string {
+  return [p.title, p.description, p.short ?? '', p.category, p.note ?? '', p.status === 'live' ? 'live on display' : 'coming soon workbench']
+    .join(' ')
+    .toLowerCase();
+}
+
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+
+/** Small counts as words ("six"), larger ones as figures. */
+export function countWord(n: number): string {
+  return WORDS[n] ?? String(n);
 }
 
 export function host(url: string): string {

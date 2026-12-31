@@ -1,68 +1,83 @@
 ---
 import Base from '../layouts/Base.astro';
+import Ledge from '../components/Ledge.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { sortedProjects, categories, counts } from '../data/projects';
+import WorkbenchPill from '../components/WorkbenchPill.astro';
+import PrivateBand from '../components/PrivateBand.astro';
+import { site } from '../data/site';
+import { projects, liveProjects, soonProjects, categories } from '../data/projects';
+
+// The ledge shows the first six entries by catalog number.
+const ledgeIcons = [...projects].sort((a, b) => a.no - b.no).map((p) => p.icon);
 ---
 
 <Base>
-  <section class="intro">
-    <div class="wrap">
-      <p class="mono intro__eyebrow">
-        Catalog · {counts.total} entries · <b>{counts.live} live</b>
-      </p>
-      <h1><span class="nb">Useful tools.</span> <span class="nb">Curious projects.</span> <em class="nb">One place.</em></h1>
-      <p class="intro__lede">
-        Small web apps, game tools and experiments. Each one runs on its own; this is the index.
-      </p>
+  <section class="top">
+    <div class="wrap hero">
+      <h1>{site.tagline}</h1>
+      <p class="hero__lede">Small web apps, game tools and experiments, collected and kept where you can find them.</p>
+      <form class="search" role="search" action="/" data-search-form>
+        <label>
+          <span class="visually-hidden">Search the cabinet</span>
+          <input type="search" name="q" placeholder="Search the cabinet" autocomplete="off" spellcheck="false" data-search />
+        </label>
+        <button class="btn btn--copper" type="submit">Search</button>
+      </form>
     </div>
   </section>
 
   <div class="wrap">
-    <div class="finder">
-      <label class="search">
-        <span class="visually-hidden">Search the catalog</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m20 20-3.5-3.5"></path>
-        </svg>
-        <input type="search" placeholder="Search the catalog" autocomplete="off" spellcheck="false" data-search />
-        <kbd aria-hidden="true">/</kbd>
-      </label>
+    <Ledge icons={ledgeIcons} />
 
-      <ul class="chips" aria-label="Filter by category">
-        <li><button class="chip" type="button" data-chip="all" aria-pressed="true">All</button></li>
-        {
-          categories.map((c) => (
-            <li>
+    <section aria-labelledby="display-title">
+      <div class="section-head" id="display">
+        <h2 id="display-title">On display</h2>
+        <div class="chips" role="group" aria-label="Filter by category">
+          <button class="chip" type="button" data-chip="all" aria-pressed="true">All</button>
+          {
+            categories.map((c) => (
               <button class="chip" type="button" data-chip={c} aria-pressed="false">
                 {c}
               </button>
-            </li>
-          ))
-        }
-      </ul>
-
-      <p class="mono finder__count" role="status" data-count>{counts.total} entries</p>
-    </div>
-  </div>
-
-  <section class="catalog" aria-label="Catalog">
-    <div class="wrap">
+            ))
+          }
+        </div>
+      </div>
+      <p class="meta filter-status" role="status" data-count></p>
       <ul class="grid">
         {
-          sortedProjects.map((project) => (
+          liveProjects.map((project) => (
             <li data-card data-category={project.category}>
               <ProjectCard project={project} />
             </li>
           ))
         }
       </ul>
-      <div class="empty" data-empty hidden>
-        <p>Nothing in the catalog matches that.</p>
-        <button type="button" data-reset>Clear the search</button>
+      <div class="empty" data-empty="live" hidden>
+        <p>Nothing on display matches that.</p>
+        <button class="text-btn" type="button" data-reset>Clear the search</button>
       </div>
-    </div>
-  </section>
+    </section>
+
+    {
+      soonProjects.length > 0 && (
+        <section aria-labelledby="workbench-title" data-section="soon">
+          <h2 class="section-title section-title--second" id="workbench-title">
+            Still on the workbench
+          </h2>
+          <ul class="pills">
+            {soonProjects.map((project) => (
+              <li data-card data-category={project.category}>
+                <WorkbenchPill project={project} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <PrivateBand />
+  </div>
 
   <script>
     import '../scripts/catalog';

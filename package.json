@@ -9,9 +9,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@fontsource-variable/fraunces": "^5.2.0",
-    "@fontsource/atkinson-hyperlegible": "^5.2.0",
-    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@fontsource/karla": "^6.0.1",
+    "@fontsource/young-serif": "^6.0.2",
     "astro": "^5.0.0"
   }
 }

@@ -1,33 +1,36 @@
-// Search and category filter for the catalog grid.
-// Works on the cards already in the page; no data is fetched.
+// Search and category filter for the catalog.
+// Works on the entries already in the page; no data is fetched.
 
+const form = document.querySelector<HTMLFormElement>('[data-search-form]');
 const input = document.querySelector<HTMLInputElement>('[data-search]');
 const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-chip]'));
 const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-card]'));
 const count = document.querySelector<HTMLElement>('[data-count]');
-const empty = document.querySelector<HTMLElement>('[data-empty]');
+const emptyLive = document.querySelector<HTMLElement>('[data-empty="live"]');
+const soonSection = document.querySelector<HTMLElement>('[data-section="soon"]');
 const reset = document.querySelector<HTMLButtonElement>('[data-reset]');
+const results = document.getElementById('display');
 
 let category = 'all';
 
 function apply() {
   const words = (input?.value ?? '').toLowerCase().split(/\s+/).filter(Boolean);
   let shown = 0;
+  let shownSoon = 0;
 
   for (const card of cards) {
     const text = card.querySelector<HTMLElement>('[data-search-text]')?.dataset.searchText ?? '';
     const inCategory = category === 'all' || card.dataset.category === category;
-    const matches = words.every((w) => text.includes(w));
-    const visible = inCategory && matches;
+    const visible = inCategory && words.every((w) => text.includes(w));
     card.hidden = !visible;
-    if (visible) shown += 1;
+    if (!visible) continue;
+    shown += 1;
+    if (soonSection?.contains(card)) shownSoon += 1;
   }
 
-  if (count) {
-    count.textContent =
-      shown === cards.length ? `${shown} entries` : `${shown} of ${cards.length} entries`;
-  }
-  if (empty) empty.hidden = shown !== 0;
+  if (count) count.textContent = shown === cards.length ? '' : `Showing ${shown} of ${cards.length} entries`;
+  if (emptyLive) emptyLive.hidden = shown - shownSoon !== 0;
+  if (soonSection) soonSection.hidden = shownSoon === 0;
 }
 
 function setCategory(next: string) {
@@ -39,6 +42,13 @@ function setCategory(next: string) {
 }
 
 input?.addEventListener('input', apply);
+
+// The Search button (or Enter) brings the results into view; filtering has already happened.
+form?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  apply();
+  results?.scrollIntoView({ block: 'start' });
+});
 
 for (const chip of chips) {
   chip.addEventListener('click', () => setCategory(chip.dataset.chip ?? 'all'));
@@ -58,5 +68,9 @@ document.addEventListener('keydown', (event) => {
   event.preventDefault();
   input?.focus();
 });
+
+// A search arriving in the address (?q=...) is applied on load.
+const asked = new URLSearchParams(location.search).get('q');
+if (asked && input) input.value = asked;
 
 apply();
