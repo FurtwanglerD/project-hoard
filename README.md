@@ -31,9 +31,9 @@ at home.projecthoard.com).
 
 ## Launch checklist
 
-- [ ] Approve the preview.
-- [ ] Attach `projecthoard.com` and `www.projecthoard.com` to the Vercel project.
-- [ ] Set `launched: true` in `src/data/site.ts` so search engines may index it.
+- [x] Approve the preview.
+- [x] Attach `projecthoard.com` to the Vercel project, with `www` redirecting to it.
+- [x] Set `launched: true` in `src/data/site.ts` so search engines may index it.
 
 ## What is where
 

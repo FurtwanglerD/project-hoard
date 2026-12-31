@@ -7,9 +7,8 @@ export const site = {
     'A catalog of small web apps, game tools and experiments, each one linked from here and running on its own.',
   url: 'https://projecthoard.com',
 
-  // Keep search engines out until the site is attached to projecthoard.com and
-  // approved. Flip to true at launch.
-  launched: false,
+  // false adds a noindex tag to every page. Launched 2026-12-31.
+  launched: true,
 };
 
 export const nav = [
