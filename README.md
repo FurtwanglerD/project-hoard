@@ -43,7 +43,7 @@ The catalog's Sign in links go there; the catalog itself has no accounts.
 | --- | --- |
 | `src/data/projects.ts` | The registry: projects, collections, helpers |
 | `src/data/site.ts` | Name, tagline, nav, the `launched` switch |
-| `src/pages/` | Explore (`index`), Collections, About, 404 |
+| `src/pages/` | Explore (`index`), Troves, About, 404 |
 | `src/data/icons.ts` | The drawn icons and the tile colours |
 | `src/components/` | Entry card, workbench pill, ledge, private band, header, footer |
 | `src/styles/global.css` | Design tokens (slate, copper, sand) and all styles |
@@ -53,7 +53,7 @@ The catalog's Sign in links go there; the catalog itself has no accounts.
 ## Roadmap
 
 1. **Now**: public catalog and private home in the B3 design, the owner's apps pre-loaded on
-   the private home, and its two shelves.
+   the private home, and its two chests.
 2. **Moving apps under projecthoard.com**: one app at a time, non-gaming apps first. Each move
    means adding the new subdomain in Vercel, updating that app's sign-in redirect addresses,
    redirecting the old address, then updating the catalog entry and the home link. Every move

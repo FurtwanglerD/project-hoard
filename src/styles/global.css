@@ -1,22 +1,22 @@
 /* Project Hoard: design tokens and shared styles.
-   Direction B3, "Framed tiles, slate and copper": a slate top section, framed
-   tiles standing on a ledge, cards with a slate border, one copper accent.
+   Direction B3, "Framed tiles, charcoal and amber": a charcoal top section, framed
+   tiles standing on a ledge, cards with a charcoal border, amber on the dark parts, copper for links.
    The private home (project-hoard-home) copies this file; keep the two in step. */
 
 :root {
   /* Palette. The same in both themes. */
-  --slate: #27313d;
+  --slate: #1c1815;
   --paper: #f3efe8;
   --night: #1b1d21;
   --copper: #a44a1f;
   --copper-dark: #7a3514;
   --teal: #4d6a6d;
-  --sand: #d9a05b;
-  --sand-light: #e8b77c;
+  --sand: #f5a11a;
+  --sand-light: #fbbd55;
   --mist: #cfd6d2;
   --blush: #ecd3c2;
   --wheat: #eadfc8;
-  --on-slate-muted: #cdd3da;
+  --on-slate-muted: #d8cfc2;
   --on-copper-muted: #fbe9dc;
 
   /* Roles. These change with the theme. */
@@ -25,10 +25,10 @@
   --ink: #1b1d21;
   --muted: #555a61;
   --rule: #d8d2c6;
-  --ledge: #6b4a34;
-  --top: #27313d;
-  --line: #27313d;
-  --btn: #27313d;
+  --ledge: #b0650e;
+  --top: #1c1815;
+  --line: #1c1815;
+  --btn: #1c1815;
   --on-btn: #f3efe8;
   --link: #a44a1f;
   --link-hover: #7a3514;
@@ -289,6 +289,9 @@ textarea::placeholder {
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-display);
   font-size: 1.5rem;
   line-height: 1.2;
@@ -302,6 +305,12 @@ textarea::placeholder {
 
 a.wordmark:hover {
   text-decoration: underline;
+}
+
+.wordmark__mark {
+  width: 40px;
+  height: 40px;
+  flex: none;
 }
 
 .wordmark__tag {

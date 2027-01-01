@@ -21,9 +21,17 @@ Public catalog for projecthoard.com. Static Astro site, deployed by Vercel from 
 
 ## Design
 
-Direction B3, "Framed tiles, slate and copper". A slate top section, six framed tiles standing
-on a ledge that overlaps it, cards with a 2px slate border, one copper accent, sand for the
-sign-in button.
+Direction B3, "Framed tiles, charcoal and amber". A warm charcoal top section, six framed tiles
+standing on a ledge that overlaps it, cards with a 2px charcoal border, amber (from the chest
+logo) on the dark parts and the sign-in button, copper for links on the cream page. The token
+names `--slate` and `--sand` are kept from the first palette; they now hold charcoal and amber.
+
+- Wording follows the hoard: the whole site is "the hoard", groups of projects are "troves",
+  entries are "finds". On the private home, the pinned row is the "crown jewels", the two
+  working collections are "chests" and the recently opened line is the "cache". "Vault" is not
+  used, because one of the apps has it in its name.
+- The logo is the chest icon (`public/chest-96.png`, `chest-192.png`, `favicon.ico`,
+  `apple-touch-icon.png`) beside the site name set in type.
 
 - Tokens live at the top of `src/styles/global.css`: a fixed palette, then role tokens that
   change with the theme. The light theme is the approved one. The dark values are a draft
@@ -39,7 +47,6 @@ sign-in button.
 - One animation only: a frame lifts 10px on hover, off under `prefers-reduced-motion`.
 - Controls name their action ("Open", "Sign in"). Every link and button has a hover and a
   visible focus state; selection, caret and placeholder colours come from the palette.
-- No fantasy, dragon or treasure imagery.
 - The private home (`project-hoard-home`) copies this stylesheet. If tokens or shared blocks
   change here, copy them there.
 
