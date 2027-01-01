@@ -131,6 +131,22 @@ export const projects: Project[] = [
     status: 'soon',
     access: 'account',
   },
+  {
+    no: 7,
+    slug: 'learn-mahjong',
+    title: 'Learn mahjong',
+    icon: 'tiles',
+    tile: 'slate',
+    description:
+      'Learn Hong Kong style mahjong from your first tile to a full game: twelve short lessons, five quick drills and a practice table with a coach that suggests discards.',
+    short: 'Lessons, drills and a practice table.',
+    category: 'Games',
+    collection: 'games',
+    status: 'live',
+    url: 'https://mahjong.projecthoard.com',
+    access: 'open',
+    updated: '2026-12',
+  },
 ];
 
 export interface Collection {

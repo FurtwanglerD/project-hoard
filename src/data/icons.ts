@@ -37,6 +37,10 @@ export const icons = {
     accent: 'M48 42H72V64H48Z',
     label: 'A grid of plots with one picked out',
   },
+  tiles: {
+    d: 'M26 18H54V62H26ZM66 18H94V62H66ZM40 40m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M80 28V52M74 34H86M74 46H86',
+    label: 'Two game tiles',
+  },
 } as const satisfies Record<string, IconDef>;
 
 export type IconKey = keyof typeof icons;

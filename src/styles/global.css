@@ -440,7 +440,7 @@ button.site-nav__link {
 }
 
 .search .btn:focus-visible {
-  outline-color: var(--night);
+  outline-color: var(--paper);
   outline-offset: -5px;
   border-radius: 999px;
 }
@@ -663,7 +663,7 @@ button.site-nav__link {
 
 .chip {
   appearance: none;
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 18px;
   border: 2px solid var(--line);
   border-radius: 999px;
