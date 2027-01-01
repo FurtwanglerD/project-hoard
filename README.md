@@ -47,7 +47,7 @@ The catalog's Sign in links go there; the catalog itself has no accounts.
 | `src/data/icons.ts` | The drawn icons and the tile colours |
 | `src/components/` | Entry card, workbench pill, ledge, private band, header, footer |
 | `src/styles/global.css` | Design tokens (slate, copper, sand) and all styles |
-| `src/scripts/` | Search and filter, theme toggle |
+| `src/scripts/` | Search and filter |
 | `vercel.json` | Security headers, including a strict Content-Security-Policy |
 
 ## Roadmap
