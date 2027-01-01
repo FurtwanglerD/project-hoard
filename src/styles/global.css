@@ -601,9 +601,9 @@ button.site-nav__link {
   stroke: none;
 }
 
-.tile--copper { background: var(--copper); color: var(--paper); --tile-accent: var(--sand); }
-.tile--teal { background: var(--teal); color: var(--paper); --tile-accent: var(--sand); }
-.tile--sand { background: var(--sand); color: var(--night); --tile-accent: var(--copper); }
+.tile--copper { background: var(--copper); color: var(--paper); --tile-accent: var(--paper); }
+.tile--teal { background: var(--teal); color: var(--paper); --tile-accent: var(--paper); }
+.tile--sand { background: var(--sand); color: var(--night); --tile-accent: var(--slate); }
 .tile--mist { background: var(--mist); color: var(--slate); --tile-accent: var(--copper); }
 .tile--blush { background: var(--blush); color: var(--copper); --tile-accent: var(--slate); }
 .tile--wheat { background: var(--wheat); color: var(--night); --tile-accent: var(--copper); }
